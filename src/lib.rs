@@ -53,7 +53,7 @@ pub use backend_settings::AudioSettings;
 use bevy_app::{PostUpdate, PreUpdate};
 use bevy_asset::AssetApp;
 pub use channel::AudioControl;
-pub use effect::{AudioEffect, AudioTrack, EffectTail};
+pub use effect::{AudioEffect, AudioTrack, EffectTail, MainTrackEffects};
 pub use source::AudioSource;
 #[cfg(feature = "spatial")]
 pub use spatial::{
@@ -79,9 +79,9 @@ pub mod prelude {
     pub use crate::effect::{
         AudioEffect, AudioTrack, CompressorBuilder, CompressorHandle, DelayBuilder, DelayHandle,
         DistortionBuilder, DistortionHandle, DistortionKind, Effect, EffectTail, EqFilterBuilder,
-        EqFilterHandle, EqFilterKind, FilterBuilder, FilterHandle, FilterMode, Info, Mix,
-        PanningControlBuilder, PanningControlHandle, ReverbBuilder, ReverbHandle,
-        VolumeControlBuilder, VolumeControlHandle,
+        EqFilterHandle, EqFilterKind, FilterBuilder, FilterHandle, FilterMode, Info,
+        MainTrackEffects, Mix, PanningControlBuilder, PanningControlHandle, ReverbBuilder,
+        ReverbHandle, VolumeControlBuilder, VolumeControlHandle,
     };
     #[doc(hidden)]
     pub use crate::instance::{AudioInstance, AudioInstanceAssetsExt};

@@ -50,6 +50,7 @@
 //! ```
 
 use crate::audio::AudioTween;
+use bevy_ecs::resource::Resource;
 use kira::effect::EffectBuilder as KiraEffectBuilder;
 use kira::track::TrackBuilder;
 use parking_lot::Mutex;
@@ -206,6 +207,22 @@ impl Default for AudioTrack {
 impl fmt::Debug for AudioTrack {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("AudioTrack").finish_non_exhaustive()
+    }
+}
+
+/// Effects applied after all channels have been mixed together.
+///
+/// Insert this resource before adding [`AudioPlugin`](crate::AudioPlugin).
+/// The plugin consumes it when creating the audio backend.
+#[derive(Resource, Default)]
+pub struct MainTrackEffects(pub(crate) Mutex<Vec<Box<dyn Effect>>>);
+
+impl MainTrackEffects {
+    /// Add an effect and return its runtime control handle.
+    pub fn add_effect<E: AudioEffect>(&mut self, effect: E) -> E::Handle {
+        let (effect, handle) = effect.build_effect();
+        self.0.get_mut().push(effect);
+        handle
     }
 }
 

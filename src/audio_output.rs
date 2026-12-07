@@ -40,7 +40,13 @@ pub(crate) struct AudioOutput<B: Backend = DefaultBackend> {
 impl FromWorld for AudioOutput {
     fn from_world(world: &mut World) -> Self {
         let settings = world.remove_resource::<AudioSettings>().unwrap_or_default();
-        let manager = AudioManager::new(settings.into());
+        let mut settings: kira::AudioManagerSettings<DefaultBackend> = settings.into();
+        if let Some(effects) = world.remove_resource::<crate::MainTrackEffects>() {
+            for effect in effects.0.into_inner() {
+                settings.main_track_builder.add_built_effect(effect);
+            }
+        }
+        let manager = AudioManager::new(settings);
         if let Err(ref setup_error) = manager {
             warn!("Failed to setup audio: {:?}", setup_error);
         }
